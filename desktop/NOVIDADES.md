@@ -1,7 +1,7 @@
-**Versão 1.5.40**
+**Versão 1.5.41**
 
-- **Liquid Glass (beta/experimental):** tema opcional de vidro fumê em Configurações → Aparência — desligado por padrão
-- Tela de bloqueio com fundo fluido, brilho especular, teclas com mola e ripple
-- Seletor de idioma, tempo, soneca e som agora usa menu de vidro (sem o popup branco do Windows)
-- Modo claro do Liquid Glass ajustado: contraste, botões e cards
-- É beta/experimental: o visual pode mudar e você pode desligar em Aparência a qualquer momento
+- **Visualização em gráfico (desktop):** nova forma de navegar pelas notas, inspirada no gráfico do Obsidian — alterne entre Grade, Lista e Gráfico no topo
+- Conexões automáticas entre notas por **#tag compartilhada** e por **menção ao título** no texto
+- No gráfico você pode arrastar nós, mover o fundo, dar zoom com a roda do mouse e clicar para abrir a nota
+- O modo escolhido é lembrado automaticamente (padrão continua sendo Grade)
+- Textos do gráfico preparados para PT/EN/ES

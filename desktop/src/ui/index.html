@@ -83,9 +83,10 @@
         <h1 id="tituloView">Todas</h1>
         <span class="muted" id="subView">0 itens</span>
         <div class="toolbar">
-          <div class="view-toggle" title="Alternar grade/lista">
-            <button id="btnGrid" class="ativo" aria-label="Grade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
-            <button id="btnLista" aria-label="Lista"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h11M8 12h11M8 18h11"/><circle cx="4" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.5" fill="currentColor" stroke="none"/></svg></button>
+          <div class="view-toggle" id="vistaToggle" title="Modo de visualização" data-i18n-title="Modo de visualização">
+            <button id="btnGrid" class="ativo" aria-label="Grade" data-i18n-aria="Grade" aria-pressed="true" title="Grade" data-i18n-title="Grade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
+            <button id="btnLista" aria-label="Lista" data-i18n-aria="Lista" aria-pressed="false" title="Lista" data-i18n-title="Lista"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h11M8 12h11M8 18h11"/><circle cx="4" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.5" fill="currentColor" stroke="none"/></svg></button>
+            <button id="btnGraph" aria-label="Gráfico" data-i18n-aria="Gráfico" aria-pressed="false" title="Visualização em gráfico" data-i18n-title="Visualização em gráfico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="12" cy="18" r="2.2"/><circle cx="17" cy="16" r="1.6"/><path d="M8 7l7.8.8M7.2 7.8l3.6 7.8M16.3 8.8l-2.8 6.8M13.8 16.8l1.8-.6"/></svg></button>
           </div>
           <button class="btn prim" id="btnNovaNota"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> <span data-i18n="Nova nota">Nova nota</span></button>
           <button class="btn" id="btnNovaLista" data-i18n="+ Lista">+ Lista</button>
@@ -103,6 +104,23 @@
         </div>
       </div>
       <div class="grid" id="grid"></div>
+      <div class="graph-wrap" id="graphWrap" style="display:none" aria-label="Visualização em gráfico" data-i18n-aria="Visualização em gráfico">
+        <div class="graph-head">
+          <div class="graph-head-left">
+            <b data-i18n="Visualização em gráfico">Visualização em gráfico</b>
+            <span class="graph-sub" id="graphSub"></span>
+          </div>
+          <div class="graph-legend">
+            <span class="graph-leg"><i class="dot dot-tag"></i><span data-i18n="Tag compartilhada">Tag compartilhada</span></span>
+            <span class="graph-leg"><i class="dot dot-link"></i><span data-i18n="Menção no texto">Menção no texto</span></span>
+          </div>
+        </div>
+        <div class="graph-stage" id="graphStage">
+          <svg id="graphSvg" class="graph-svg" viewBox="0 0 1000 600" role="img" aria-label="Gráfico de notas" data-i18n-aria="Gráfico de notas"></svg>
+          <div class="graph-empty" id="graphEmpty" style="display:none"></div>
+        </div>
+        <div class="graph-hint" id="graphHint" data-i18n="Arraste para mover · role para ampliar · clique para abrir">Arraste para mover · role para ampliar · clique para abrir</div>
+      </div>
       <div class="hint" id="hintAtalhos" title="Ver todos os atalhos (Ctrl + /)"><span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">P</span> <span data-i18n="paleta de comandos">paleta de comandos</span> · <span class="kbd">Ctrl</span> + <span class="kbd">/</span> <span data-i18n="todos os atalhos">todos os atalhos</span> · <span class="kbd">Ctrl</span> + <span class="kbd">N</span> <span data-i18n="nova nota">nova nota</span> · <span class="kbd">Esc</span> <span data-i18n="fechar editor">fechar editor</span></div>
     </main>
 
@@ -465,6 +483,7 @@
 <script src="glass-select.js"></script>
 <script src="liquid-glass.js"></script>
 <script src="config.js"></script>
+<script src="graph.js"></script>
 <script src="app.js"></script>
 <script src="refino.js"></script>
 <!-- ====== BANNER DE ATUALIZAÇÃO ====== -->

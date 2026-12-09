@@ -353,3 +353,41 @@ html[data-tema="light"] .toast{background:#111}
 /* ---- IA: linha "Cancelar alteração da IA" (desfazer) ---- */
 .ia-desfazer { display:flex; justify-content:center; margin-top:10px; }
 .ia-desfazer .btn { font-size:12.5px; padding:8px 14px; }
+.view-toggle .btn-graph svg{display:block}
+.graph-wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:14px 18px 18px;overflow:hidden}
+.graph-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.graph-head-left{display:flex;flex-direction:column;gap:2px}
+.graph-head-left b{font-size:.95rem}
+.graph-sub{font-size:.76rem;color:var(--tx2)}
+.graph-legend{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.graph-leg{display:inline-flex;align-items:center;gap:7px;font-size:.74rem;color:var(--tx2)}
+.graph-leg .dot{width:10px;height:10px;border-radius:999px;display:inline-block;flex:0 0 auto}
+.dot-tag{background:#7C5CFC;box-shadow:0 0 0 3px rgba(124,92,252,.14)}
+.dot-link{background:#4FC3F7;box-shadow:0 0 0 3px rgba(79,195,247,.14)}
+.graph-stage{position:relative;flex:1;min-height:360px;border:1px solid var(--bd);border-radius:18px;overflow:hidden;background:
+  radial-gradient(circle at 1px 1px, rgba(124,92,252,.10) 1px, transparent 1px),
+  radial-gradient(ellipse 70% 50% at 20% 10%, rgba(124,92,252,.10), transparent 60%),
+  radial-gradient(ellipse 50% 40% at 80% 80%, rgba(79,195,247,.08), transparent 60%),
+  linear-gradient(180deg, var(--bg2), var(--bg));background-size:28px 28px,auto,auto,auto}
+html[data-tema="light"] .graph-stage{background:
+  radial-gradient(circle at 1px 1px, rgba(124,92,252,.10) 1px, transparent 1px),
+  radial-gradient(ellipse 70% 50% at 20% 10%, rgba(124,92,252,.08), transparent 60%),
+  radial-gradient(ellipse 50% 40% at 80% 80%, rgba(79,195,247,.08), transparent 60%),
+  linear-gradient(180deg,#fbfbff,#f2f3fb);background-size:28px 28px,auto,auto,auto}
+.graph-svg{width:100%;height:100%;display:block;cursor:grab;touch-action:none;user-select:none}
+.graph-svg.dragging{cursor:grabbing}
+.graph-link{stroke:rgba(140,150,180,.28);stroke-width:1.4;transition:stroke .2s,stroke-opacity .2s}
+.graph-link.tag{stroke:rgba(124,92,252,.45)}
+.graph-link.mention{stroke:rgba(79,195,247,.48);stroke-dasharray:5 4}
+.graph-link.dim{stroke-opacity:.08}
+.graph-link.hl{stroke-opacity:.95;stroke-width:2.2}
+.graph-node{cursor:pointer}
+.graph-node circle{stroke:rgba(255,255,255,.16);stroke-width:2;transition:filter .2s ease,opacity .2s}
+html[data-tema="light"] .graph-node circle{stroke:rgba(255,255,255,.9)}
+.graph-node:hover circle,.graph-node:focus circle,.graph-node.hl circle{filter:drop-shadow(0 0 10px rgba(124,92,252,.55))}
+.graph-node.dim{opacity:.16}
+.graph-node text{font-size:12px;fill:var(--tx);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.graph-node .graph-pill{font-size:10px;fill:var(--tx2);stroke:none}
+.graph-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--tx2);font-size:.92rem;line-height:1.55}
+.graph-hint{font-size:.72rem;color:var(--tx3);padding:0 2px}
+@media (max-width:900px){.graph-stage{min-height:300px}.graph-head{flex-direction:column}}

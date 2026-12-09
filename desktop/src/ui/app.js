@@ -204,6 +204,7 @@ var ctx={
   get view(){ return view; }, set view(v){ view=v; },
   get pastaAtiva(){ return pastaAtiva; }, set pastaAtiva(v){ pastaAtiva=v; },
   get query(){ return query; }, set query(v){ query=v; },
+  get modoVista(){ return modoVista; },
   $, esc: esc, toast: toast, uid: uid, hoje: hoje, S: S, aplicarTema: aplicarTema,
   salvarLocal: salvarLocal, scheduleSave: scheduleSave, salvarConfigPatch: salvarConfigPatch, showView: showView,
   abrirGerirPasta: abrirGerirPasta, abrirMoverSelecionados: abrirModalMover, abrirModalApagarSelecionados: abrirModalApagarSelecionados,
@@ -239,7 +240,39 @@ async function salvarConfigPatch(patch){
   salvarLocal();
 }
 
-function renderNotas(){ if(window.snNotas) window.snNotas.render(ctx); }
+// ---------- View mode (notes: grade | lista | graph) ----------
+var modoVista = 'grade'; // 'grade' | 'lista' | 'graph'
+try { var mv = localStorage.getItem('sn_modo_vista'); if(mv==='grade'||mv==='lista'||mv==='graph') modoVista = mv; } catch(e){}
+
+function aplicarModoVista(){
+  var g=$('#grid'), gw=$('#graphWrap'), vt=$('#vistaToggle');
+  var bGrid=$('#btnGrid'), bLista=$('#btnLista'), bGraph=$('#btnGraph');
+  if(vt) vt.style.display = (view==='todas'||view==='fixadas'||view==='pasta') ? '' : 'none';
+  var showGraph = (modoVista==='graph' && (view==='todas'||view==='fixadas'||view==='pasta'));
+  if(g){
+    g.style.display = showGraph ? 'none' : '';
+    if(modoVista==='lista') g.classList.add('lista'); else g.classList.remove('lista');
+  }
+  if(gw) gw.style.display = showGraph ? '' : 'none';
+  if(bGrid){ bGrid.classList.toggle('ativo', modoVista==='grade'); bGrid.setAttribute('aria-pressed', modoVista==='grade'?'true':'false'); }
+  if(bLista){ bLista.classList.toggle('ativo', modoVista==='lista'); bLista.setAttribute('aria-pressed', modoVista==='lista'?'true':'false'); }
+  if(bGraph){ bGraph.classList.toggle('ativo', modoVista==='graph'); bGraph.setAttribute('aria-pressed', modoVista==='graph'?'true':'false'); }
+}
+
+function setModoVista(m){
+  modoVista = m;
+  try { localStorage.setItem('sn_modo_vista', m); } catch(e){}
+  aplicarModoVista();
+  renderNotas();
+}
+
+function renderNotas(){
+  aplicarModoVista();
+  // Sempre renderiza a UI de notas (liga filtros/seleção/pastas) para o toolbar funcionar nos dois modos.
+  if(window.snNotas) window.snNotas.render(ctx); // notas.render() também atualiza o grafo quando ativo
+  else if(modoVista==='graph') renderGraphView(); // fallback
+}
+function renderGraphView(){ if(window.snGraph) window.snGraph.render(ctx); }
 function renderTarefas(){ if(window.snTarefas) window.snTarefas.render(ctx); }
 function renderConfig(){ if(window.snConfig) window.snConfig.render(ctx); }
 
@@ -273,11 +306,12 @@ document.querySelectorAll('.nav-item').forEach(function(el){
     showView('notas'); renderNotas();
   });
 });
-var btnGrid=$('#btnGrid'), btnLista=$('#btnLista');
-if(btnGrid) btnGrid.onclick=function(){ btnGrid.classList.add('ativo'); if(btnLista) btnLista.classList.remove('ativo'); var g=$('#grid'); if(g) g.classList.remove('lista'); };
-if(btnLista) btnLista.onclick=function(){ btnLista.classList.add('ativo'); if(btnGrid) btnGrid.classList.remove('ativo'); var g=$('#grid'); if(g) g.classList.add('lista'); };
+var btnGrid=$('#btnGrid'), btnLista=$('#btnLista'), btnGraph=$('#btnGraph');
+if(btnGrid) btnGrid.onclick=function(){ setModoVista('grade'); };
+if(btnLista) btnLista.onclick=function(){ setModoVista('lista'); };
+if(btnGraph) btnGraph.onclick=function(){ setModoVista('graph'); };
 var busca=$('#busca');
-if(busca) busca.addEventListener('input', function(){ query=busca.value.trim().toLowerCase(); if(view==='tarefas') renderTarefas(); else if(view==='config') renderConfig(); else if(view==='ia'){} else renderNotas(); });
+if(busca) busca.addEventListener('input', function(){ query=busca.value.trim().toLowerCase(); if(view==='tarefas') renderTarefas(); else if(view==='config') renderConfig(); else if(view==='ia'){} else { renderNotas(); } });
 function atualizarBuscaUI(){ var box=$('#buscaBox'); if(box && busca) box.classList.toggle('tem-texto', !!busca.value); }
 if(busca){ busca.addEventListener('input', atualizarBuscaUI); atualizarBuscaUI(); }
 var btnLimparBusca=$('#btnLimparBusca');
@@ -1253,7 +1287,7 @@ function mostrarBotaoDesfazer(foto){
     if(foto.ehLista && foto.itens) alvo.itens=foto.itens;
     else if(!foto.ehLista) alvo.conteudo=foto.conteudo||'';
     salvarEAgora();   // o cancelamento também volta para a nuvem na hora
-    try{ if(window.snNotas) window.snNotas.render(ctx); }catch(e){}
+    try{ renderNotas(); }catch(e){}
     recarregarEditorSeAberto(foto.id);
     row.remove();
     var fim=document.createElement('div'); fim.className='ia-msg ia'; fim.textContent=T('↩️ Alteração cancelada — voltou ao que era.');
@@ -1305,7 +1339,7 @@ function mostrarSugestaoEdicao(texto){
       : textoParaHtml(texto);
     item.data=hoje();
     salvarEAgora();   // a edição da IA vai para a nuvem na hora
-    try{ if(window.snNotas) window.snNotas.render(ctx); }catch(err){}
+    try{ renderNotas(); }catch(err){}
     recarregarEditorSeAberto(item.id);
     card.remove();
     var fim=document.createElement('div'); fim.className='ia-msg ia'; fim.textContent=T('✅ Texto aplicado na nota.');
@@ -1336,7 +1370,7 @@ function aplicarPropostaEdicao(proposta, alvo, ehLista){
     item.data=hoje();
   }
   salvarEAgora();   // a edição da IA vai para a nuvem na hora
-  try{ if(window.snNotas) window.snNotas.render(ctx); }catch(e){}
+  try{ renderNotas(); }catch(e){}
   recarregarEditorSeAberto(item.id);
   toast(T('IA editou: ')+(item.titulo||T('Nota')));
   mostrarBotaoDesfazer(foto);

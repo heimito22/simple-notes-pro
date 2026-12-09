@@ -76,7 +76,7 @@
     aplicarNoDocumento();
   }
 
-  /** Percorre [data-i18n] (textContent), [data-i18n-ph] e [data-i18n-title]. */
+  /** Percorre [data-i18n] (textContent), [data-i18n-ph], [data-i18n-title] e [data-i18n-aria]. */
   function aplicarNoDocumento() {
     if (!chavesPT) montarMapas();
     var els = document.querySelectorAll('[data-i18n]');
@@ -85,6 +85,8 @@
     for (var j = 0; j < phs.length; j++) phs[j].setAttribute('placeholder', T(phs[j].getAttribute('data-i18n-ph')));
     var tls = document.querySelectorAll('[data-i18n-title]');
     for (var k = 0; k < tls.length; k++) tls[k].setAttribute('title', T(tls[k].getAttribute('data-i18n-title')));
+    var ars = document.querySelectorAll('[data-i18n-aria]');
+    for (var a = 0; a < ars.length; a++) ars[a].setAttribute('aria-label', T(ars[a].getAttribute('data-i18n-aria')));
     traduzirChrome();
   }
 

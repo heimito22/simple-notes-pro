@@ -369,6 +369,11 @@
     });
     // Stagger animations: GSAP (liso) ou fallback ao CSS
     if(window.Movimento) window.Movimento.grid('#grid');
+    // Mantém o gráfico sincronizado quando alterações partem do módulo de notas (criar/editar/mover/selecionar).
+    try {
+      var isGraph = ctx && ctx.modoVista === 'graph' && (ctx.view === 'todas' || ctx.view === 'fixadas' || ctx.view === 'pasta');
+      if (isGraph && window.snGraph && typeof window.snGraph.render === 'function') window.snGraph.render(ctx);
+    } catch(e) {}
   }
 
   function abrir(ctx, kind, id){
@@ -726,5 +731,5 @@
     });
   }
 
-  root.snNotas = { render: function(c){ return render(c); }, bind: bind, abrir: function(c,k,id){ return abrir(c,k,id); }, fechar: function(c){ return fechar(c); }, salvarEFechar: function(c){ return salvarEFechar(c); }, salvarConteudo: function(c){ return salvarConteudo(c); }, nova: function(c){ return nova(c); }, novaLista: function(c){ return novaLista(c); }, renderListaEditor: function(c,l){ return renderListaEditor(c,l); }, getEdit: function(){ return edit; }, setEdit: function(v){ edit=v; }, limparSelecao: function(c){ return limparSelecao(c||ctxRef); }, selecionados: selecionados };
+  root.snNotas = { render: function(c){ return render(c); }, bind: bind, abrir: function(c,k,id){ return abrir(c,k,id); }, fechar: function(c){ return fechar(c); }, salvarEFechar: function(c){ return salvarEFechar(c); }, salvarConteudo: function(c){ return salvarConteudo(c); }, nova: function(c){ return nova(c); }, novaLista: function(c){ return novaLista(c); }, renderListaEditor: function(c,l){ return renderListaEditor(c,l); }, getEdit: function(){ return edit; }, setEdit: function(v){ edit=v; }, limparSelecao: function(c){ return limparSelecao(c||ctxRef); }, filtrados: function(c){ return filtrados(c||ctxRef); }, getTagsFiltro: function(){ return tagsFiltro.slice(); }, selecionados: selecionados };
 }(typeof self !== 'undefined' ? self : this));
