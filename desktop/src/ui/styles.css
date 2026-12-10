@@ -364,6 +364,14 @@ html[data-tema="light"] .toast{background:#111}
 .graph-leg .dot{width:10px;height:10px;border-radius:999px;display:inline-block;flex:0 0 auto}
 .dot-tag{background:#7C5CFC;box-shadow:0 0 0 3px rgba(124,92,252,.14)}
 .dot-link{background:#4FC3F7;box-shadow:0 0 0 3px rgba(79,195,247,.14)}
+.graph-controls{display:flex;align-items:flex-end;gap:10px 14px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg2)}
+.graph-ctl{display:flex;flex-direction:column;gap:4px;font-size:.74rem;color:var(--tx2)}
+.graph-ctl input[type="text"]{min-width:180px;padding:7px 10px;border-radius:9px;border:1px solid var(--bd);background:var(--bg3);color:var(--tx);font-size:.82rem}
+.graph-check{flex-direction:row;align-items:center;gap:7px;padding:6px 2px;font-size:.8rem;color:var(--tx);cursor:pointer}
+.graph-check input{accent-color:#7C5CFC;width:14px;height:14px}
+.graph-depth{min-width:150px}
+.graph-depth input[type="range"]{width:120px;accent-color:#7C5CFC}
+.graph-depth b{font-size:.78rem;color:var(--tx);min-width:10px}
 .graph-stage{position:relative;flex:1;min-height:360px;border:1px solid var(--bd);border-radius:18px;overflow:hidden;background:
   radial-gradient(circle at 1px 1px, rgba(124,92,252,.10) 1px, transparent 1px),
   radial-gradient(ellipse 70% 50% at 20% 10%, rgba(124,92,252,.10), transparent 60%),
@@ -379,15 +387,36 @@ html[data-tema="light"] .graph-stage{background:
 .graph-link{stroke:rgba(140,150,180,.28);stroke-width:1.4;transition:stroke .2s,stroke-opacity .2s}
 .graph-link.tag{stroke:rgba(124,92,252,.45)}
 .graph-link.mention{stroke:rgba(79,195,247,.48);stroke-dasharray:5 4}
-.graph-link.dim{stroke-opacity:.08}
+.graph-link.dim,.graph-node.dim{opacity:.10}
 .graph-link.hl{stroke-opacity:.95;stroke-width:2.2}
 .graph-node{cursor:pointer}
 .graph-node circle{stroke:rgba(255,255,255,.16);stroke-width:2;transition:filter .2s ease,opacity .2s}
 html[data-tema="light"] .graph-node circle{stroke:rgba(255,255,255,.9)}
-.graph-node:hover circle,.graph-node:focus circle,.graph-node.hl circle{filter:drop-shadow(0 0 10px rgba(124,92,252,.55))}
-.graph-node.dim{opacity:.16}
+.graph-node:hover circle,.graph-node:focus circle,.graph-node.hl circle,.graph-node.selected circle{filter:drop-shadow(0 0 10px rgba(124,92,252,.55))}
+.graph-node.selected circle{stroke:#fff;stroke-width:2.6}
+.graph-node.is-search circle{stroke:#fff;stroke-width:2}
 .graph-node text{font-size:12px;fill:var(--tx);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
 .graph-node .graph-pill{font-size:10px;fill:var(--tx2);stroke:none}
 .graph-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--tx2);font-size:.92rem;line-height:1.55}
+.graph-detail{position:absolute;right:12px;bottom:12px;width:min(340px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:color-mix(in srgb,var(--bg2) 92%, transparent);backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.22);display:none}
+.graph-detail.show{display:block}
+.graph-detail-head{margin-bottom:8px}
+.graph-detail-title{font-size:.98rem;font-weight:700;line-height:1.3;color:var(--tx);word-break:break-word}
+.graph-detail-meta{font-size:.74rem;color:var(--tx2);margin-top:4px}
+.graph-detail-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.graph-tag{font-size:.7rem;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--tc,#7C5CFC) 16%, transparent);color:var(--tx);border:1px solid color-mix(in srgb,var(--tc,#7C5CFC) 35%, transparent)}
+.graph-detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.graph-detail-sub{font-size:.72rem;color:var(--tx2);margin:10px 0 6px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.graph-detail-list{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}
+.graph-rel{display:flex;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:9px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer;font:inherit;font-size:.78rem;text-align:left}
+.graph-rel:hover{border-color:#7C5CFC;background:var(--bg3)}
+.graph-rel-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.graph-rel-kind{color:var(--tx2);font-size:.7rem;white-space:nowrap;flex:0 0 auto}
+.graph-detail-empty{font-size:.78rem;color:var(--tx2);padding:8px 0;line-height:1.45}
+.graph-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 2px}
+.graph-meta{font-size:.74rem;color:var(--tx2)}
+.graph-empty-inner{max-width:560px}
+.graph-empty-title{font-size:1rem;color:var(--tx);margin-bottom:8px;font-weight:700}
+.graph-empty-msg{line-height:1.55}
 .graph-hint{font-size:.72rem;color:var(--tx3);padding:0 2px}
-@media (max-width:900px){.graph-stage{min-height:300px}.graph-head{flex-direction:column}}
+@media (max-width:900px){.graph-stage{min-height:320px}.graph-head{flex-direction:column}.graph-detail{position:static;width:auto;max-height:none;margin:10px}}

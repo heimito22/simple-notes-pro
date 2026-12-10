@@ -115,11 +115,24 @@
             <span class="graph-leg"><i class="dot dot-link"></i><span data-i18n="Menção no texto">Menção no texto</span></span>
           </div>
         </div>
-        <div class="graph-stage" id="graphStage">
-          <svg id="graphSvg" class="graph-svg" viewBox="0 0 1000 600" role="img" aria-label="Gráfico de notas" data-i18n-aria="Gráfico de notas"></svg>
-          <div class="graph-empty" id="graphEmpty" style="display:none"></div>
+        <div class="graph-controls" id="graphControls">
+          <label class="graph-ctl graph-search"><span data-i18n="Buscar no gráfico">Buscar no gráfico</span><input id="graphSearch" type="text" placeholder="Buscar..." data-i18n-ph="Buscar..." autocomplete="off"></label>
+          <label class="graph-ctl graph-check"><input type="checkbox" id="graphOrphans" checked><span data-i18n="Órfãs">Órfãs</span></label>
+          <label class="graph-ctl graph-check"><input type="checkbox" id="graphLabels" checked><span data-i18n="Nomes">Nomes</span></label>
+          <label class="graph-ctl graph-check"><input type="checkbox" id="graphArrows"><span data-i18n="Setas">Setas</span></label>
+          <label class="graph-ctl graph-check"><input type="checkbox" id="graphLocal"><span data-i18n="Local">Local</span></label>
+          <label class="graph-ctl graph-depth" id="graphDepthWrap" style="display:none"><span data-i18n="Profundidade">Profundidade</span><input id="graphDepth" type="range" min="1" max="3" step="1" value="1"><b id="graphDepthVal">1</b></label>
+          <button class="btn ghost small" id="graphReset" type="button" data-i18n="Centralizar">Centralizar</button>
         </div>
-        <div class="graph-hint" id="graphHint" data-i18n="Arraste para mover · role para ampliar · clique para abrir">Arraste para mover · role para ampliar · clique para abrir</div>
+        <div class="graph-stage" id="graphStage">
+          <svg id="graphSvg" class="graph-svg" viewBox="0 0 1000 600" role="img" aria-label="Gráfico de notas" data-i18n-aria="Gráfico de notas" tabindex="0"></svg>
+          <div class="graph-empty" id="graphEmpty" style="display:none"></div>
+          <aside class="graph-detail" id="graphDetail" aria-live="polite"></aside>
+        </div>
+        <div class="graph-footer">
+          <div class="graph-meta" id="graphMeta"></div>
+          <div class="graph-hint" id="graphHint" data-i18n="Arraste para mover · role para ampliar · clique para focar · duplo clique para abrir">Arraste para mover · role para ampliar · clique para focar · duplo clique para abrir</div>
+        </div>
       </div>
       <div class="hint" id="hintAtalhos" title="Ver todos os atalhos (Ctrl + /)"><span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">P</span> <span data-i18n="paleta de comandos">paleta de comandos</span> · <span class="kbd">Ctrl</span> + <span class="kbd">/</span> <span data-i18n="todos os atalhos">todos os atalhos</span> · <span class="kbd">Ctrl</span> + <span class="kbd">N</span> <span data-i18n="nova nota">nova nota</span> · <span class="kbd">Esc</span> <span data-i18n="fechar editor">fechar editor</span></div>
     </main>
